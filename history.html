@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — Danville Band Boosters Inc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #4A2375;
+      --color-secondary: #F2A900;
+      --color-accent: #7B45B5;
+      --color-bg: #FFFFFF;
+      --color-bg-alt: #F9F6FF;
+      --color-text: #1A1228;
+      --color-text-light: #5A5070;
+      --color-top-bar: #2D1250;
+      --color-top-bar-text: #F2A900;
+      --color-footer: #1E0B38;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --nav-height: 68px;
+      --top-bar-height: 38px;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(74,35,117,0.10);
+      --transition: 0.25s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; border-radius: 3px; }
+
+    .top-bar { background: var(--color-top-bar); color: var(--color-top-bar-text); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; height: var(--top-bar-height); display: flex; align-items: center; }
+    .top-bar__inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .top-bar a { color: var(--color-top-bar-text); transition: opacity var(--transition); }
+    .top-bar a:hover { opacity: 0.8; }
+    .top-bar__item { display: flex; align-items: center; gap: 0.4rem; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: var(--color-bg); box-shadow: 0 2px 12px rgba(74,35,117,0.10); height: var(--nav-height); }
+    .nav__inner { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav__logo { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--color-primary); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; text-decoration: none; }
+    .nav__links { display: none; gap: 0.25rem; }
+    .nav__links a { font-size: 0.92rem; font-weight: 600; color: var(--color-text); padding: 0.4rem 0.75rem; border-radius: 6px; transition: color var(--transition), background var(--transition); text-decoration: none; }
+    .nav__links a:hover { color: var(--color-primary); background: var(--color-bg-alt); }
+    .nav__links a.active { color: var(--color-primary); border-bottom: 2px solid var(--color-secondary); border-radius: 0; }
+    .nav__hamburger { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; background: none; border: none; padding: 4px; border-radius: 6px; transition: background var(--transition); }
+    .nav__hamburger:hover { background: var(--color-bg-alt); }
+    .nav__hamburger span { display: block; height: 2px; background: var(--color-primary); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
+    .nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav__mobile { display: none; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; background: var(--color-bg); border-top: 1px solid var(--color-bg-alt); box-shadow: 0 8px 24px rgba(74,35,117,0.10); }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a { font-size: 1rem; font-weight: 600; color: var(--color-text); padding: 0.65rem 0.75rem; border-radius: 8px; transition: color var(--transition), background var(--transition); }
+    .nav__mobile a:hover, .nav__mobile a.active { color: var(--color-primary); background: var(--color-bg-alt); }
+    @media (min-width: 768px) { .nav__links { display: flex; } .nav__hamburger { display: none; } }
+
+    .site-footer { background: var(--color-footer); color: #D4C8E8; font-size: 0.9rem; padding: 3rem 1.25rem 1.5rem; }
+    .footer__inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    .footer__brand h3 { font-family: var(--font-heading); font-size: 1.3rem; color: #fff; margin-bottom: 0.4rem; }
+    .footer__brand p { color: #B8A8D4; line-height: 1.5; }
+    .footer__links h4, .footer__social h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-secondary); margin-bottom: 0.75rem; }
+    .footer__links ul { display: flex; flex-direction: column; gap: 0.4rem; }
+    .footer__links a { color: #B8A8D4; transition: color var(--transition); }
+    .footer__links a:hover { color: #fff; }
+    .footer__social-icons { display: flex; gap: 0.75rem; }
+    .footer__social-icons a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.08); color: #D4C8E8; transition: background var(--transition), color var(--transition); }
+    .footer__social-icons a:hover { background: var(--color-secondary); color: var(--color-footer); }
+    .footer__bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2rem; padding-top: 1.25rem; text-align: center; color: #7A6A94; font-size: 0.82rem; }
+    @media (min-width: 768px) { .footer__inner { grid-template-columns: 2fr 1fr 1fr; } }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 5rem 1.25rem; }
+    .section--alt { background: var(--color-bg-alt); }
+    .section__label { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-secondary); background: rgba(242,169,0,0.12); padding: 0.3rem 0.85rem; border-radius: 20px; margin-bottom: 1rem; }
+    .section__title { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--color-primary); line-height: 1.2; margin-bottom: 1rem; }
+    .section__subtitle { font-size: 1.05rem; color: var(--color-text-light); max-width: 640px; line-height: 1.7; }
+    .section__header { margin-bottom: 3rem; }
+    .section__header--center { text-align: center; }
+    .section__header--center .section__subtitle { margin: 0 auto; }
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* Page Hero */
+    .page-hero { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); padding: 5rem 1.25rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: '♬'; position: absolute; font-size: 18rem; color: rgba(255,255,255,0.03); left: -2rem; bottom: -3rem; line-height: 1; pointer-events: none; }
+    .page-hero__label { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-secondary); margin-bottom: 0.75rem; }
+    .page-hero__title { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 1rem; }
+    .page-hero__sub { font-size: 1.05rem; color: rgba(255,255,255,0.8); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    /* Founding Story */
+    .founding-story { padding: 5rem 1.25rem; }
+    .founding-story__inner { max-width: 780px; margin: 0 auto; }
+    .founding-story__text { font-size: 1.1rem; color: var(--color-text); line-height: 1.8; }
+    .founding-story__text + .founding-story__text { margin-top: 1.25rem; }
+
+    /* Timeline */
+    .timeline-section { padding: 5rem 1.25rem; background: var(--color-bg-alt); }
+    .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+      transform: translateX(-50%);
+    }
+    .timeline__item {
+      position: relative;
+      width: 50%;
+      padding-bottom: 3rem;
+    }
+    .timeline__item:nth-child(odd) { left: 0; padding-right: 3rem; text-align: right; }
+    .timeline__item:nth-child(even) { left: 50%; padding-left: 3rem; text-align: left; }
+    .timeline__dot {
+      position: absolute;
+      top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--color-secondary);
+      border: 3px solid var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(74,35,117,0.15);
+      z-index: 1;
+    }
+    .timeline__item:nth-child(odd) .timeline__dot { right: -9px; }
+    .timeline__item:nth-child(even) .timeline__dot { left: -9px; }
+    .timeline__year {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .timeline__content {
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(74,35,117,0.07);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .timeline__content:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(74,35,117,0.14); }
+    .timeline__text { font-size: 0.95rem; color: var(--color-text-light); line-height: 1.6; }
+
+    /* Mobile timeline */
+    @media (max-width: 767px) {
+      .timeline::before { left: 18px; transform: none; }
+      .timeline__item { width: 100%; left: 0 !important; padding-right: 0 !important; padding-left: 3rem !important; text-align: left !important; }
+      .timeline__dot { left: 9px !important; right: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" role="banner">
+    <div class="top-bar__inner">
+      <span class="top-bar__item">✉ <a href="mailto:info@danvillebands.org">info@danvillebands.org</a></span>
+      <span class="top-bar__item">🌐 <a href="https://danvillebands.org">danvillebands.org</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav__inner" aria-label="Main navigation">
+      <a href="index.html" class="nav__logo">🎺 Danville Band Boosters</a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="history.html" class="active" aria-current="page">History</a></li>
+        <li><a href="projects.html">Programs</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" aria-label="Toggle navigation" aria-expanded="false" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="nav__mobile" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="mission.html">Mission</a>
+      <a href="history.html" class="active">History</a>
+      <a href="projects.html">Programs</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero" aria-label="History page header">
+      <p class="page-hero__label">Our Story</p>
+      <h1 class="page-hero__title">A History of Service</h1>
+      <p class="page-hero__sub">Three decades of parents, volunteers, and community members united by one purpose: supporting Danville's student musicians.</p>
+    </section>
+
+    <!-- Founding Story -->
+    <section class="founding-story" aria-labelledby="founding-heading">
+      <div class="founding-story__inner">
+        <span class="section__label">Our Founding</span>
+        <h2 class="section__title fade-in" id="founding-heading">Where It All Began</h2>
+        <p class="founding-story__text fade-in">
+          The Danville Band Boosters was founded by a dedicated group of parents who believed that strong music programs required strong community support. What began as a small volunteer group organizing bake sales and car washes has grown into a fully incorporated nonprofit organization supporting hundreds of student musicians each year.
+        </p>
+        <p class="founding-story__text fade-in">
+          Over the decades, the Boosters have helped the Danville Marching Band earn regional recognition, funded instrument purchases that would otherwise be out of reach, and created a welcoming community for band families across the district. Our story is one of neighbors showing up for neighbors — and for the next generation of Danville musicians.
+        </p>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__label">Milestones</span>
+          <h2 class="section__title" id="timeline-heading">Our Journey Through the Years</h2>
+          <p class="section__subtitle">From a small parent group to a thriving nonprofit — key moments that shaped who we are today.</p>
+        </div>
+        <div class="timeline" role="list">
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">1990s</p>
+              <p class="timeline__text">Organization founded by parent volunteers; first fundraiser raises $2,000 for new equipment — proving that community support can make a real difference.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">Early 2000s</p>
+              <p class="timeline__text">Incorporated as a 501(c)(3) nonprofit (EIN: 41-2118465); a formal booster program is established with elected officers and a governing structure.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2005</p>
+              <p class="timeline__text">First annual scholarship awarded to a graduating senior musician — a tradition of honoring student dedication that continues to this day.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2010</p>
+              <p class="timeline__text">Marching band reaches regional competition for the first time, with the Boosters funding all travel costs and logistics for the milestone journey.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2015</p>
+              <p class="timeline__text">Major uniform upgrade project completed; all 100+ band members are outfitted in brand-new uniforms representing Danville's deep purple and gold with pride.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2018</p>
+              <p class="timeline__text">Annual fundraising surpasses $20,000 for the first time, reflecting the growing generosity of the Danville community and expanding booster membership.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2020</p>
+              <p class="timeline__text">Adapted to virtual events during the pandemic; continued supporting students through instrument loans and online engagement to keep the music alive.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2022</p>
+              <p class="timeline__text">Launched community concert series, bringing live student performances to Danville parks and reconnecting our musicians with the audiences who love them.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item fade-in" role="listitem">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__content">
+              <p class="timeline__year">2024</p>
+              <p class="timeline__text">Celebrated 30+ years of supporting Danville student musicians — and looking ahead to the next chapter of community, music, and excellence.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <h3>🎺 Danville Band Boosters Inc</h3>
+        <p>Supporting student musicians since the 1990s.<br>203 East Lexington Avenue, Danville, KY 40422</p>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="projects.html">Programs</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__social">
+        <h4>Connect</h4>
+        <div class="footer__social-icons">
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>Copyright &copy; 2025 Danville Band Boosters Inc | EIN: 41-2118465 | <a href="mailto:info@danvillebands.org" style="color:inherit;">info@danvillebands.org</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
